@@ -20,6 +20,28 @@ let saveRes = null;
 let saveData = null;
 let saveTaskId = null;
 
+// Setup
+beforeAll(async () => {
+  await prisma.task.deleteMany();
+  await prisma.user.deleteMany();
+
+  user1 = await prisma.user.create({
+    data: {
+      name: "User 1",
+      email: "user1@example.com",
+      hashedPassword: "Password@123",
+    },
+  });
+
+  user2 = await prisma.user.create({
+    data: {
+      name: "User 2",
+      email: "user2@example.com",
+      hashedPassword: "Password@123",
+    },
+  });
+});
+
 //Task controller tests
 describe("testing task creation", () => {
   it("14. cant create a task without a user id", async () => {
@@ -57,13 +79,13 @@ describe("testing task creation", () => {
   });
 
   it("16. res.statusCode should be 201 if a valid user id and create() succeeds", async () => {
-    user1 = await prisma.user.create({
-      data: {
-        name: "User 1",
-        email: `user1-${Date.now()}@example.com`,
-        hashedPassword: "Password@123",
-      },
-    });
+    // user1 = await prisma.user.create({
+    //   data: {
+    //     name: "User 1",
+    //     email: `user1-${Date.now()}@example.com`,
+    //     hashedPassword: "Password@123",
+    //   },
+    // });
 
     const req = httpMocks.createRequest({
       method: "POST",
@@ -78,7 +100,7 @@ describe("testing task creation", () => {
     await waitForRouteHandlerCompletion(create, req, saveRes);
 
     expect(saveRes.statusCode).toBe(201);
-    saveData = saveRes._getJSONData();
+    // saveData = saveRes._getJSONData();
   });
 
   it("17. object returned by create() has the expected title", async () => {
@@ -138,13 +160,13 @@ describe("test getting created tasks", () => {
   });
 
   it("25. If you get the list of tasks using the userId from user2, you get a 404", async () => {
-    user2 = await prisma.user.create({
-      data: {
-        name: "User 2",
-        email: `user2-${Date.now()}@example.com`,
-        hashedPassword: "Password@123",
-      },
-    });
+    // user2 = await prisma.user.create({
+    //   data: {
+    //     name: "User 2",
+    //     email: `user2-${Date.now()}@example.com`,
+    //     hashedPassword: "Password@123",
+    //   },
+    // });
 
     const req = httpMocks.createRequest({
       method: "GET",
@@ -282,4 +304,9 @@ describe("testing task update and delete", () => {
 
     expect(res.statusCode).toBe(404);
   });
+});
+
+// Cleanup
+afterAll(async () => {
+  await prisma.$disconnect();
 });
