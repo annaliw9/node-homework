@@ -21,10 +21,6 @@ app.use("/api/users", userRouter); // Mount the userRouter on the /api/users pat
 app.use("/api/tasks", authMiddleware, taskRouter); // Apply authMiddleware to all task routes, protected routes
 app.use("/api/analytics", authMiddleware, analyticsRouter); // Apply authMiddleware to all analytics routes, protected routes
 
-app.get("/", (req, res) => {
-  res.send("Hello, World!");
-});
-
 app.get("/health", async (req, res) => {
   try {
     await prisma.$queryRaw`SELECT 1`;
