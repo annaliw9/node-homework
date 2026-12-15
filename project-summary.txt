@@ -1,1 +1,138 @@
+Render link to my application
 https://node-homework-anna.onrender.com
+
+PROJECT DESCRIPTION
+
+This project is a full-stack task management application that allows users to create, manage, update, and track their daily tasks.
+
+Users can register for an account, log in securely, and manage their own tasks. Each task includes information such as its title, priority, and completion status. Users can view, update, and delete their tasks.
+
+The backend is built with Node.js and Express.js, using Prisma ORM and a PostgreSQL database to manage application data. Authentication is implemented using JSON Web Tokens (JWT), with CSRF protection and Google reCAPTCHA verification during registration.
+
+The application also includes role-based access control (RBAC), allowing managers to access additional analytics endpoints while restricting regular users from accessing management information.
+
+PROJECT FEATURES
+
+- User registration and login.
+- Secure authentication using JWT.
+- CSRF protection.
+- Google reCAPTCHA verification during registration.
+- Create, view, update, and delete tasks.
+- Task ownership and user-specific access control.
+- Task prioritization and completion tracking.
+- Manager-only analytics endpoints.
+- Role-based access control.
+- RESTful API architecture.
+
+TECHNOLOGIES USED
+
+- JavaScript
+- Node.js
+- Express.js
+- PostgreSQL
+- Prisma ORM
+- Jest
+- Supertest
+- JWT
+- REST APIs
+
+
+ADDITIONAL FEATURE: ROLE-BASED ACCESS CONTROL (RBAC)
+
+FEATURE DESCRIPTION
+
+Implemented role-based access control to restrict access to analytics endpoints based on user roles.
+
+The application supports different access levels:
+- Regular users: Cannot access analytics endpoints.
+- Managers: Have permission to access analytics endpoints.
+
+The feature uses managerMiddleware to verify that an authenticated user has the required manager role. If the user does not have the required role, the server responds with HTTP 401 (Unauthorized).
+
+User roles are stored in the database and included in the JWT.
+
+APIs ADDED
+
+All endpoints require authentication and the manager role.
+
+1. GET /api/analytics/users
+   Description: Retrieve analytics for all users.
+   Query Parameters: None.
+   Request Body: None.
+
+2. GET /api/analytics/users/:id
+   Description: Retrieve analytics for a specific user.
+   Query Parameters: None.
+   Request Body: None.
+   URL Parameter: id (user ID).
+
+3. GET /api/analytics/tasks/search
+   Description: Search task analytics.
+   Query Parameters: None required.
+   Request Body: None.
+
+HOW TO TEST
+
+Prerequisites:
+- Start the backend server.
+- Open Postman.
+- Make sure you have both a regular user account and a manager account.
+- Make sure the manager account has the manager role assigned in the database.
+
+Regular User Credentials for Testing:
+
+{
+  "email": "momo.smith@example.com",
+  "password": "Password123!"
+}
+
+Regular User Credentials for Testing:
+
+{
+  "email": "john.smith@example.com",
+  "password": "Password123!"
+}
+
+
+TEST 1: REGULAR USER (ACCESS DENIED)
+
+1. Log in using a regular user account.
+   Method: POST
+   URL: /api/users/logon
+
+2. Send a GET request to:
+   /api/analytics/users
+
+3. Expected result:
+   HTTP 401 Unauthorized.
+   Regular users should not have permission to access analytics.
+
+TEST 2: MANAGER (ACCESS GRANTED)
+
+1. Log in using a manager account with the manager role assigned.
+   Method: POST
+   URL: /api/users/logon
+
+2. Send a GET request to:
+   /api/analytics/users
+
+3. Expected result:
+   HTTP 200 OK.
+   Analytics data should be returned.
+
+TEST 3: TEST OTHER ANALYTICS ENDPOINTS
+
+While logged in as a manager, test:
+
+- GET /api/analytics/users/:id
+- GET /api/analytics/tasks/search
+
+Expected result:
+HTTP 200 OK, provided the request is valid and the requested data exists.
+
+EXPECTED RESULTS
+
+Regular User: Access Denied (401)
+Manager: Access Granted (200)
+
+This feature protects sensitive analytics information by ensuring that only authorized managers can access analytics endpoints.
