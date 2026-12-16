@@ -19,7 +19,7 @@ const cookieFlags = (req) => {
 //Helper function to set JWT cookie
 const setJwtCookie = (req, res, user) => {
   //Sign JWT
-  const payload = { id: user.id, csrfToken: randomUUID() };
+  const payload = { id: user.id, roles: user.roles, csrfToken: randomUUID() };
   //Sign the JWT with a 1-hour expiration
   const token = jwt.sign(payload, process.env.JWT_SECRET, { expiresIn: "1h" });
   //Set cookie. Cookie flags have to be different in production and in test.
