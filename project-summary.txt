@@ -86,7 +86,7 @@ Regular User Credentials for Testing:
   "password": "Password123!"
 }
 
-Regular User Credentials for Testing:
+Manager User Credentials for Testing:
 
 {
   "email": "john.smith@example.com",
